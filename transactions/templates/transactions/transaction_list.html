@@ -1,0 +1,203 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+/* ===== PAGE BACKGROUND ===== */
+body {
+    background: radial-gradient(circle at top, #0a3d62, #020c1b);
+    color: white;
+    overflow-x: hidden;
+}
+
+/* ===== FLOATING GRAPHICS ===== */
+.floating-icon {
+    position: fixed;
+    font-size: 26px;
+    opacity: 0.18;
+    animation: floatIcon linear infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes floatIcon {
+    0% {
+        transform: translateY(110vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.25;
+    }
+    100% {
+        transform: translateY(-20vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* ===== MAIN CONTAINER ===== */
+.ledger-container {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 40px;
+    background: linear-gradient(
+        135deg,
+        rgba(2,27,58,0.95),
+        rgba(4,44,92,0.95)
+    );
+    border-radius: 26px;
+    box-shadow: 0 30px 70px rgba(0,0,0,0.7);
+    font-family: "Segoe UI", "Poppins", sans-serif;
+    position: relative;
+    overflow: hidden;
+    z-index: 2;
+    animation: fadeIn 0.8s ease;
+}
+
+/* Decorative glow */
+.ledger-container::before,
+.ledger-container::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, #00c6ff, transparent);
+    opacity: 0.15;
+    animation: float 10s infinite ease-in-out;
+}
+
+.ledger-container::before {
+    width: 260px;
+    height: 260px;
+    top: -80px;
+    left: -80px;
+}
+
+.ledger-container::after {
+    width: 360px;
+    height: 360px;
+    bottom: -130px;
+    right: -130px;
+    animation-delay: 5s;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(28px); }
+}
+
+/* ===== HEADER ===== */
+.ledger-container h2 {
+    text-align: center;
+    margin-bottom: 35px;
+    font-size: 32px;
+    letter-spacing: 1px;
+}
+
+/* ===== TABLE WRAPPER ===== */
+.table-wrapper {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    overflow-x: auto;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.55);
+}
+
+/* ===== TABLE ===== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 950px;
+}
+
+th {
+    background: linear-gradient(135deg, #0b4da2, #08306b);
+    color: white;
+    padding: 14px;
+    text-align: center;
+    font-size: 15px;
+    letter-spacing: 0.4px;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+td {
+    padding: 14px;
+    text-align: center;
+    font-size: 15px;
+    color: #eaf4ff;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+    white-space: nowrap;
+}
+
+/* Row hover */
+tr:hover {
+    background: rgba(0,198,255,0.12);
+    transition: 0.3s ease;
+}
+
+/* ===== EMPTY STATE ===== */
+.empty-row td {
+    text-align: center;
+    font-style: italic;
+    color: #cbd5e1;
+    padding: 30px;
+}
+
+/* ===== FADE IN ===== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+
+<!-- ===== FLOATING GRAPHICS ===== -->
+<div class="floating-icon" style="left:6%; animation-duration:22s;">📊</div>
+<div class="floating-icon" style="left:18%; animation-duration:26s;">🧾</div>
+<div class="floating-icon" style="left:35%; animation-duration:24s;">🏛️</div>
+<div class="floating-icon" style="left:55%; animation-duration:28s;">📄</div>
+<div class="floating-icon" style="left:72%; animation-duration:23s;">🌾</div>
+<div class="floating-icon" style="left:88%; animation-duration:27s;">🔁</div>
+
+<div class="ledger-container">
+
+    <h2>🏛️ Government Transaction Ledger</h2>
+
+    <div class="table-wrapper">
+        <table>
+            <tr>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Card No</th>
+                <th>Card Type</th>
+                <th>Shop</th>
+                <th>Item</th>
+                <th>Quantity</th>
+            </tr>
+
+            {% for tx in transactions %}
+            <tr>
+                <td>{{ tx.issued_at|date:"d M Y" }}</td>
+                <td>{{ tx.issued_at|time:"h:i A" }}</td>
+                <td>{{ tx.monthly_record.ration_card.card_number }}</td>
+                <td>{{ tx.monthly_record.ration_card.get_card_type_display }}</td>
+                <td>{{ tx.monthly_record.shop.name }}</td>
+                <td>{{ tx.item|title }}</td>
+                <td>{{ tx.quantity }}</td>
+            </tr>
+            {% empty %}
+            <tr class="empty-row">
+                <td colspan="7">No transactions found.</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}

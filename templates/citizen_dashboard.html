@@ -1,0 +1,320 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+/* ===== PAGE BACKGROUND ===== */
+body {
+    background: radial-gradient(circle at top, #0a3d62, #020c1b);
+    color: white;
+    overflow-x: hidden;
+}
+
+/* ===== FLOATING GRAPHICS ===== */
+.floating-icon {
+    position: fixed;
+    font-size: 26px;
+    opacity: 0.18;
+    animation: floatIcon linear infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes floatIcon {
+    0% {
+        transform: translateY(110vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.25;
+    }
+    100% {
+        transform: translateY(-20vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* ===== DASHBOARD ===== */
+.dashboard {
+    max-width: 1100px;
+    margin: 60px auto;
+    padding: 45px;
+    background: linear-gradient(
+        135deg,
+        rgba(2,27,58,0.95),
+        rgba(4,44,92,0.95)
+    );
+    border-radius: 30px;
+    box-shadow: 0 30px 70px rgba(0,0,0,0.7);
+    font-family: "Segoe UI", "Poppins", sans-serif;
+    position: relative;
+    overflow: hidden;
+    animation: fadeIn 0.8s ease;
+    z-index: 2;
+}
+
+/* Decorative glow */
+.dashboard::before,
+.dashboard::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, #00c6ff, transparent);
+    opacity: 0.15;
+    animation: float 10s infinite ease-in-out;
+}
+
+.dashboard::before {
+    width: 260px;
+    height: 260px;
+    top: -80px;
+    left: -80px;
+}
+
+.dashboard::after {
+    width: 360px;
+    height: 360px;
+    bottom: -130px;
+    right: -130px;
+    animation-delay: 5s;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(28px); }
+}
+
+/* ===== HEADINGS ===== */
+.dashboard h2 {
+    text-align: center;
+    font-size: 34px;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+}
+
+.welcome {
+    text-align: center;
+    font-size: 20px;
+    color: #dce7f5;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #9db7d3;
+    margin-bottom: 35px;
+    font-size: 17px;
+}
+
+/* ===== FEATURE CARDS ===== */
+.features {
+    margin: 30px 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 26px;
+}
+
+.features li a,
+.bill-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 130px;
+    text-align: center;
+    padding: 26px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(8px);
+    border-radius: 22px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 18px;
+    color: #eaf4ff;
+    box-shadow: 0 14px 35px rgba(0,0,0,0.45);
+    transition: all 0.35s ease;
+}
+
+.features li a:hover,
+.bill-btn:hover {
+    background: linear-gradient(135deg, #00c6ff, #0072ff);
+    color: white;
+    transform: translateY(-8px) scale(1.05);
+    box-shadow: 0 22px 50px rgba(0,198,255,0.55);
+}
+
+.bill-btn {
+    border: none;
+    cursor: pointer;
+    width: 100%;
+    font-family: inherit;
+    background: transparent;
+}
+
+/* ===== CHAT BOX ===== */
+.chat-box {
+    margin-top: 55px;
+    padding: 40px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    border-radius: 26px;
+    box-shadow: 0 22px 45px rgba(0,0,0,0.55);
+}
+
+.chat-box h3 {
+    margin-bottom: 22px;
+    color: #9ae6ff;
+    text-align: center;
+    font-size: 26px;
+}
+
+/* ===== CHAT INPUT ===== */
+.chat-input-area {
+    display: flex;
+    gap: 14px;
+}
+
+#chat-input {
+    flex: 1;
+    padding: 16px;
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.25);
+    font-size: 16px;
+    background: rgba(255,255,255,0.08);
+    color: white;
+}
+
+#chat-input:focus {
+    outline: none;
+    border-color: #00c6ff;
+    box-shadow: 0 0 14px rgba(0,198,255,0.6);
+}
+
+/* ===== SEND BUTTON ===== */
+.send-btn {
+    padding: 16px 28px;
+    border: none;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.send-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 35px rgba(34,197,94,0.55);
+}
+
+/* ===== RESPONSE ===== */
+#chat-response {
+    margin-top: 22px;
+    padding: 18px;
+    background: rgba(0,0,0,0.35);
+    border-radius: 18px;
+    min-height: 70px;
+    white-space: pre-line;
+    font-size: 15px;
+    color: #eaf4ff;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.15);
+}
+
+/* ===== FADE IN ===== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+
+<!-- ===== FLOATING GRAPHICS ===== -->
+<div class="floating-icon" style="left:5%; animation-duration:18s;">🌾</div>
+<div class="floating-icon" style="left:15%; animation-duration:22s;">📊</div>
+<div class="floating-icon" style="left:30%; animation-duration:20s;">🧾</div>
+<div class="floating-icon" style="left:50%; animation-duration:24s;">🌾</div>
+<div class="floating-icon" style="left:70%; animation-duration:19s;">📍</div>
+<div class="floating-icon" style="left:85%; animation-duration:23s;">🤖</div>
+
+<div class="dashboard">
+
+    <h2>Citizen Dashboard</h2>
+
+    <p class="welcome">
+        Welcome <strong>{{ user.username }}</strong> 👋
+    </p>
+
+    <p class="subtitle">
+        Manage your ration services easily and transparently
+    </p>
+
+    <ul class="features">
+        <li><a href="{% url 'submit_complaint' %}">🧾 Submit Complaint</a></li>
+        <li><a href="{% url 'track_complaints' %}">📍 Track My Complaints</a></li>
+        <li><a href="{% url 'ration_history' %}">📊 Monthly Ration History</a></li>
+        <li>
+            <a href="{% url 'citizen_bills' %}">
+                <button class="bill-btn">🧾 My Bills</button>
+            </a>
+        </li>
+    </ul>
+
+    <div class="chat-box">
+        <h3>🤖 AI Ration Assistant</h3>
+
+        <div class="chat-input-area">
+            <input type="text" id="chat-input" placeholder="Ask something..." />
+            <button class="send-btn" onclick="sendMessage()">Send</button>
+        </div>
+
+        <div id="chat-response"></div>
+    </div>
+
+</div>
+
+<script>
+function sendMessage() {
+    const message = document.getElementById("chat-input").value;
+    const responseBox = document.getElementById("chat-response");
+
+    if (!message.trim()) {
+        responseBox.innerText = "Please type a message.";
+        return;
+    }
+
+    responseBox.innerText = "Thinking...";
+
+    fetch(`/ai/chatbot/?message=${encodeURIComponent(message)}`)
+        .then(res => res.json())
+        .then(data => {
+            responseBox.innerText = data.text;
+
+            if (data.actions && data.actions.length > 0) {
+                data.actions.forEach(action => {
+                    const btn = document.createElement("button");
+                    btn.innerText = action.label;
+                    btn.onclick = () => window.location.href = action.url;
+                    btn.style.marginTop = "10px";
+                    btn.style.marginRight = "10px";
+                    btn.style.padding = "10px 16px";
+                    btn.style.borderRadius = "12px";
+                    btn.style.border = "none";
+                    btn.style.cursor = "pointer";
+                    responseBox.appendChild(document.createElement("br"));
+                    responseBox.appendChild(btn);
+                });
+            }
+        })
+        .catch(err => {
+            responseBox.innerText = "Error contacting assistant.";
+            console.error(err);
+        });
+}
+</script>
+
+{% endblock %}

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Ration PDS</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Poppins", Arial, sans-serif;
+            background: linear-gradient(135deg, #e0f2fe, #fce7f3);
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            padding: 14px 25px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin-right: 22px;
+            font-weight: 600;
+            font-size: 15px;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        .navbar a::after {
+            content: "";
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: #fde68a;
+            left: 0;
+            bottom: -4px;
+            transition: 0.3s;
+        }
+
+        .navbar a:hover::after {
+            width: 100%;
+        }
+
+        .navbar a:hover {
+            color: #fde68a;
+        }
+
+        .navbar .brand {
+            font-size: 20px;
+            font-weight: bold;
+            margin-right: 30px;
+            letter-spacing: 0.5px;
+        }
+
+        .navbar .right {
+            margin-left: auto;
+            color: #f8fafc;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .navbar .right a {
+            margin-left: 10px;
+            color: #fef3c7;
+            font-weight: bold;
+        }
+
+        .navbar .right a:hover {
+            color: #fde68a;
+        }
+
+        /* ===== CONTENT AREA ===== */
+        .content {
+            padding: 30px;
+            min-height: calc(100vh - 130px);
+            background: transparent;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            color: #f8fafc;
+            text-align: center;
+            padding: 14px;
+            font-size: 13px;
+            letter-spacing: 0.4px;
+            box-shadow: 0 -6px 20px rgba(0,0,0,0.15);
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <a href="/" class="brand">🍚 Smart Ration PDS</a>
+
+    {% if user.is_authenticated %}
+
+        <!-- SHOP OWNER -->
+        {% if user.profile.role == 'shop' %}
+            <a href="{% url 'shop_dashboard' %}">📦 Dashboard</a>
+        {% endif %}
+
+        <!-- CITIZEN -->
+        {% if user.profile.role == 'citizen' %}
+            <a href="{% url 'citizen_dashboard' %}">🏠 Dashboard</a>
+            <a href="{% url 'shops_list' %}">🏪 Ration Shops</a>
+        {% endif %}
+
+        <!-- GOVERNMENT -->
+        {% if user.profile.role == 'govt' %}
+            <a href="{% url 'transaction_list' %}">📊 Transactions</a>
+            <a href="/admin/">🛠 Admin Panel</a>
+        {% endif %}
+
+        <div class="right">
+            👋 {{ user.username }} |
+            <a href="{% url 'logout' %}">Logout</a>
+        </div>
+
+    {% else %}
+        <a href="{% url 'login' %}">🔐 Login</a>
+    {% endif %}
+</div>
+
+<!-- PAGE CONTENT -->
+<div class="content">
+    {% block content %}
+    {% endblock %}
+</div>
+
+<!-- FOOTER -->
+<footer>
+    © 2025 Smart Ration PDS • Transparent • Efficient • Citizen Friendly
+</footer>
+
+</body>
+</html>

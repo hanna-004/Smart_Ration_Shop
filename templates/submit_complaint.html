@@ -1,0 +1,195 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+/* ===== PAGE BACKGROUND ===== */
+body {
+    background: radial-gradient(circle at top, #0a3d62, #020c1b);
+    color: white;
+}
+
+/* ===== MAIN CONTAINER ===== */
+.complaint-container {
+    max-width: 620px;
+    margin: 70px auto;
+    padding: 40px;
+    background: linear-gradient(
+        135deg,
+        rgba(2,27,58,0.95),
+        rgba(4,44,92,0.95)
+    );
+    border-radius: 22px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.65);
+    font-family: "Segoe UI", Arial, sans-serif;
+    position: relative;
+    overflow: hidden;
+    animation: fadeIn 0.8s ease;
+}
+
+/* Decorative glow circles */
+.complaint-container::before,
+.complaint-container::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, #00c6ff, transparent);
+    opacity: 0.15;
+    animation: float 9s infinite ease-in-out;
+}
+
+.complaint-container::before {
+    width: 200px;
+    height: 200px;
+    top: -60px;
+    left: -60px;
+}
+
+.complaint-container::after {
+    width: 260px;
+    height: 260px;
+    bottom: -90px;
+    right: -90px;
+    animation-delay: 4s;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(22px); }
+}
+
+/* ===== HEADER ===== */
+.complaint-container h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 28px;
+    letter-spacing: 1px;
+}
+
+/* ===== LABELS ===== */
+.complaint-container label {
+    font-weight: 600;
+    font-size: 15px;
+    color: #e0f2ff;
+    display: block;
+    margin-top: 18px;
+}
+
+/* ===== INPUTS ===== */
+.complaint-container select,
+.complaint-container textarea,
+.complaint-container input[type="file"] {
+    width: 100%;
+    padding: 14px;
+    margin-top: 8px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.25);
+    font-size: 15px;
+    background: rgba(255,255,255,0.08);
+    color: white;
+    transition: 0.3s ease;
+}
+
+.complaint-container select option {
+    color: black;
+}
+
+.complaint-container textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.complaint-container select:focus,
+.complaint-container textarea:focus,
+.complaint-container input[type="file"]:focus {
+    outline: none;
+    border-color: #00c6ff;
+    box-shadow: 0 0 14px rgba(0,198,255,0.6);
+    background: rgba(255,255,255,0.12);
+}
+
+/* ===== BUTTON ===== */
+.complaint-container button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 30px;
+    background: linear-gradient(135deg, #c0392b, #e74c3c);
+    color: white;
+    font-size: 17px;
+    font-weight: 600;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.35s ease;
+    letter-spacing: 0.4px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Button shine */
+.complaint-container button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.4),
+        transparent
+    );
+    transition: 0.6s;
+}
+
+.complaint-container button:hover::before {
+    left: 100%;
+}
+
+/* Button hover */
+.complaint-container button:hover {
+    background: linear-gradient(135deg, #e74c3c, #ff6b6b);
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 18px 40px rgba(231,76,60,0.5);
+}
+
+/* ===== FADE IN ===== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+
+<div class="complaint-container">
+
+<h2>📢 Submit Complaint</h2>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <label>Ration Shop</label>
+    <select name="shop" required>
+        {% for shop in shops %}
+            <option value="{{ shop.id }}">{{ shop.name }}</option>
+        {% endfor %}
+    </select>
+
+    <label>Complaint Description</label>
+    <textarea name="description" required></textarea>
+
+    <label>Evidence (optional)</label>
+    <input type="file" name="evidence">
+
+    <button type="submit">🚨 Submit Complaint</button>
+</form>
+
+</div>
+
+{% endblock %}

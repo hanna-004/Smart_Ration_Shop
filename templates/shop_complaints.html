@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .gov-container {
+        max-width: 1000px;
+        margin: 30px auto;
+        padding: 30px;
+        background: linear-gradient(135deg, #f8f9fa, #eef2f7);
+        border-radius: 16px;
+        box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+        font-family: Arial, sans-serif;
+    }
+
+    .gov-container h2 {
+        text-align: center;
+        color: #2c3e50;
+        margin-bottom: 20px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+    }
+
+    th {
+        background: #2c3e50;
+        color: white;
+        padding: 12px;
+        text-align: center;
+    }
+
+    td {
+        padding: 12px;
+        text-align: center;
+        color: #34495e;
+        border-bottom: 1px solid #eee;
+        vertical-align: top;
+    }
+
+    tr:hover {
+        background: #f1f5f9;
+    }
+
+    .status {
+        color: green;
+        font-weight: bold;
+    }
+
+    .no-action {
+        color: #7f8c8d;
+        font-style: italic;
+    }
+
+    .empty-msg {
+        text-align: center;
+        font-size: 16px;
+        color: #7f8c8d;
+        margin-top: 20px;
+    }
+</style>
+
+<div class="gov-container">
+
+<h2>Government Actions on Complaints</h2>
+
+{% if complaints %}
+<table>
+    <tr>
+        <th>Complaint ID</th>
+        <th>Citizen</th>
+        <th>Date</th>
+        <th>Status</th>
+        <th>Government Action</th>
+    </tr>
+
+    {% for complaint in complaints %}
+    <tr>
+        <td>{{ complaint.complaint_id }}</td>
+        <td>{{ complaint.citizen.username }}</td>
+        <td>{{ complaint.created_at|date:"d M Y" }}</td>
+
+        <td class="status">
+            {{ complaint.get_status_display }}
+        </td>
+
+        <td>
+            {% if complaint.action_note %}
+                {{ complaint.action_note }}
+            {% else %}
+                <span class="no-action">No action details provided</span>
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p class="empty-msg">No government actions available yet.</p>
+{% endif %}
+
+</div>
+
+{% endblock %}

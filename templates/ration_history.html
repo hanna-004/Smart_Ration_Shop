@@ -1,0 +1,226 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+/* ===== PAGE BACKGROUND ===== */
+body {
+    background: radial-gradient(circle at top, #0a3d62, #020c1b);
+    color: white;
+}
+
+/* ===== MAIN CONTAINER ===== */
+.ration-container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 40px;
+    background: linear-gradient(135deg, rgba(2,27,58,0.95), rgba(4,44,92,0.95));
+    border-radius: 20px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.65);
+    font-family: "Segoe UI", sans-serif;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decorative floating glow */
+.ration-container::before,
+.ration-container::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, #00c6ff, transparent);
+    opacity: 0.15;
+    animation: float 10s infinite ease-in-out;
+}
+
+.ration-container::before {
+    width: 260px;
+    height: 260px;
+    top: -80px;
+    left: -80px;
+}
+
+.ration-container::after {
+    width: 340px;
+    height: 340px;
+    bottom: -120px;
+    right: -120px;
+    animation-delay: 5s;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(25px); }
+}
+
+/* ===== HEADER ===== */
+.ration-container h2 {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+}
+
+/* ===== CARD INFO ===== */
+.card-info {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(8px);
+    padding: 20px;
+    border-radius: 14px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+    margin-bottom: 35px;
+    line-height: 1.7;
+    border-left: 5px solid #00c6ff;
+}
+
+/* ===== SHOP TITLE ===== */
+.shop-title {
+    margin-top: 35px;
+    font-size: 22px;
+    color: #9ad7ff;
+}
+
+/* ===== ITEM TITLE ===== */
+.item-title {
+    margin-top: 18px;
+    font-size: 18px;
+    color: #e0f2ff;
+}
+
+/* ===== TABLE ===== */
+table {
+    width: 100%;
+    margin-top: 12px;
+    border-collapse: collapse;
+    background: rgba(255,255,255,0.05);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.35);
+}
+
+th {
+    background: linear-gradient(135deg, #0b4da2, #08306b);
+    color: white;
+    padding: 12px;
+    text-align: center;
+}
+
+td {
+    padding: 12px;
+    text-align: center;
+    color: #eaf4ff;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+tr:hover {
+    background: rgba(0,198,255,0.12);
+}
+
+/* ===== SUMMARY CARD ===== */
+.summary {
+    background: rgba(255,255,255,0.08);
+    padding: 16px;
+    border-radius: 12px;
+    margin-top: 14px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+    line-height: 1.6;
+    border-left: 4px solid #00c6ff;
+}
+
+/* ===== STATUS ===== */
+.completed {
+    color: #2ecc71;
+    font-weight: bold;
+}
+
+.pending {
+    color: #f1c40f;
+    font-weight: bold;
+}
+
+/* ===== DIVIDER ===== */
+hr {
+    margin: 35px 0;
+    border: none;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #00c6ff, transparent);
+}
+
+/* ===== NO CARD ===== */
+.no-card {
+    text-align: center;
+    font-size: 18px;
+    color: #d1d8e0;
+    margin-top: 40px;
+}
+
+/* ===== HOVER LIFT EFFECT ===== */
+.card-info:hover,
+.summary:hover,
+table:hover {
+    transform: translateY(-4px);
+    transition: 0.3s ease;
+}
+</style>
+
+<div class="ration-container">
+
+<h2>📊 Monthly Ration Usage</h2>
+
+{% if ration_card %}
+
+<div class="card-info">
+    <strong>Card Number:</strong> {{ ration_card.card_number }} <br>
+    <strong>Card Type:</strong> {{ ration_card.get_card_type_display }} <br>
+    <strong>Family Members:</strong> {{ ration_card.family_members }}
+</div>
+
+{% for h in history %}
+<h3 class="shop-title">🏪 Shop: {{ h.shop }}</h3>
+
+{% for item in h.items %}
+<h4 class="item-title">📦 {{ item.item|title }}</h4>
+
+<table>
+<tr>
+  <th>Date</th>
+  <th>Time</th>
+  <th>Quantity</th>
+</tr>
+
+{% for t in item.transactions %}
+<tr>
+  <td>{{ t.issued_at|date:"d M Y" }}</td>
+  <td>{{ t.issued_at|time:"h:i A" }}</td>
+  <td>{{ t.quantity }}</td>
+</tr>
+{% empty %}
+<tr>
+  <td colspan="3">Not collected yet</td>
+</tr>
+{% endfor %}
+</table>
+
+<div class="summary">
+  <strong>Total Entitlement:</strong> {{ item.entitlement }} <br>
+  <strong>Collected:</strong> {{ item.collected }} <br>
+  <strong>Remaining:</strong> {{ item.remaining }} <br>
+  <strong>Status:</strong>
+  {% if item.remaining == 0 %}
+      <span class="completed">Completed</span>
+  {% else %}
+      <span class="pending">Pending</span>
+  {% endif %}
+</div>
+
+<hr>
+{% endfor %}
+{% endfor %}
+
+{% else %}
+<p class="no-card">No ration card linked to your account.</p>
+{% endif %}
+
+</div>
+
+{% endblock %}

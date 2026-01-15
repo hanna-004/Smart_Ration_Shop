@@ -1,0 +1,149 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .shops-container {
+        max-width: 1000px;
+        margin: 30px auto;
+        padding: 30px;
+        background: linear-gradient(135deg, #f8f9fa, #eef2f7);
+        border-radius: 16px;
+        box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+        font-family: Arial, sans-serif;
+    }
+
+    .shops-container h2 {
+        text-align: center;
+        color: #2c3e50;
+        margin-bottom: 25px;
+    }
+
+    /* Filter */
+    .filter-box {
+        background: white;
+        padding: 15px;
+        border-radius: 10px;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        justify-content: center;
+    }
+
+    .filter-box label {
+        font-weight: bold;
+        color: #34495e;
+    }
+
+    .filter-box select {
+        padding: 8px 12px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+    }
+
+    .filter-box button {
+        padding: 8px 16px;
+        border: none;
+        border-radius: 6px;
+        background: linear-gradient(135deg, #97a3abff, #3498db);
+        color: white;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .filter-box button:hover {
+        background: linear-gradient(135deg, #babbbcff, #5d676eff);
+    }
+
+    /* Shop cards */
+    .shop-card {
+        background: white;
+        padding: 20px;
+        margin-top: 20px;
+        border-radius: 14px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        transition: 0.3s;
+    }
+
+    .shop-card:hover {
+        transform: translateY(-3px);
+    }
+
+    .shop-card h3 {
+        color: #27ae60;
+        margin-bottom: 10px;
+    }
+
+    .shop-card p {
+        margin: 5px 0;
+        color: #34495e;
+    }
+
+    .crowd {
+        font-weight: bold;
+    }
+
+    .no-shops {
+        text-align: center;
+        margin-top: 20px;
+        color: #7f8c8d;
+        font-size: 16px;
+    }
+
+    hr {
+        margin: 25px 0;
+        border: none;
+        height: 1px;
+        background: #ccc;
+    }
+</style>
+
+<div class="shops-container">
+
+<h2>Nearby Ration Shops</h2>
+
+<!-- 🔽 LOCATION FILTER -->
+<form method="get" class="filter-box">
+    <label for="location">Select Location:</label>
+
+    <select name="location" id="location">
+        <option value="">All Locations</option>
+        {% for loc in locations %}
+            <option value="{{ loc }}"
+                {% if loc == selected_location %}selected{% endif %}>
+                {{ loc }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <button type="submit">Filter</button>
+</form>
+
+<hr>
+
+<!-- 🏪 SHOP LIST -->
+{% for stock in stocks %}
+<div class="shop-card">
+    <h3>🏪 {{ stock.shop.name }}</h3>
+
+    <p><strong>Location:</strong> {{ stock.shop.location }}</p>
+
+    <p>🌾 Rice: {{ stock.rice }} kg</p>
+    <p>🌾 Wheat: {{ stock.wheat }} kg</p>
+    <p>🍬 Sugar: {{ stock.sugar }} kg</p>
+    <p>🛢 Kerosene: {{ stock.kerosene }} L</p>
+
+    <p class="crowd">
+        👥 Crowd: {{ stock.crowd_status|title }}
+    </p>
+</div>
+{% empty %}
+<p class="no-shops">No shops available for the selected location.</p>
+{% endfor %}
+
+</div>
+
+{% endblock %}

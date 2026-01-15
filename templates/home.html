@@ -1,0 +1,156 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+/* ===== PAGE BACKGROUND ===== */
+body {
+    background: radial-gradient(circle at top, #0a3d62, #020c1b);
+    overflow-x: hidden;
+    color: white;
+}
+
+/* ===== FALLING RICE ANIMATION ===== */
+.falling-rice {
+    position: fixed;
+    top: -60px;
+    font-size: 22px;
+    animation: fall linear infinite;
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-60px) rotate(0deg);
+        opacity: 0;
+    }
+    15% {
+        opacity: 0.5;
+    }
+    100% {
+        transform: translateY(120vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* ===== MAIN CONTAINER ===== */
+.home-container {
+    max-width: 900px;
+    margin: 70px auto;
+    padding: 45px;
+    text-align: center;
+    background: linear-gradient(
+        135deg,
+        rgba(2,27,58,0.95),
+        rgba(4,44,92,0.95)
+    );
+    border-radius: 22px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.65);
+    font-family: "Segoe UI", Arial, sans-serif;
+    animation: fadeIn 0.8s ease-in;
+    position: relative;
+    z-index: 2;
+    overflow: hidden;
+}
+
+/* Decorative glow circles */
+.home-container::before,
+.home-container::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, #00c6ff, transparent);
+    opacity: 0.15;
+    animation: float 9s infinite ease-in-out;
+}
+
+.home-container::before {
+    width: 220px;
+    height: 220px;
+    top: -70px;
+    left: -70px;
+}
+
+.home-container::after {
+    width: 300px;
+    height: 300px;
+    bottom: -100px;
+    right: -100px;
+    animation-delay: 4s;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(22px); }
+}
+
+/* ===== TEXT ===== */
+.home-container h3 {
+    font-size: 32px;
+    margin-bottom: 18px;
+    letter-spacing: 1px;
+}
+
+.home-container p {
+    font-size: 18px;
+    color: #dce7f5;
+    line-height: 1.7;
+    margin-bottom: 35px;
+}
+
+/* ===== IMAGE ===== */
+.home-image {
+    width: 85%;
+    max-width: 620px;
+    border-radius: 18px;
+    box-shadow: 0 14px 35px rgba(0,0,0,0.45);
+    transition: all 0.35s ease;
+}
+
+.home-image:hover {
+    transform: scale(1.04);
+    box-shadow: 0 18px 45px rgba(0,198,255,0.35);
+}
+
+/* ===== FADE IN ===== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+
+<!-- 🌾 FALLING RICE ELEMENTS -->
+<div class="falling-rice" style="left:5%; animation-duration: 9s;">🌾</div>
+<div class="falling-rice" style="left:15%; animation-duration: 12s;">🌾</div>
+<div class="falling-rice" style="left:25%; animation-duration: 8s;">🌾</div>
+<div class="falling-rice" style="left:40%; animation-duration: 10s;">🌾</div>
+<div class="falling-rice" style="left:55%; animation-duration: 13s;">🌾</div>
+<div class="falling-rice" style="left:70%; animation-duration: 9s;">🌾</div>
+<div class="falling-rice" style="left:85%; animation-duration: 11s;">🌾</div>
+
+<!-- ===== HERO SECTION ===== -->
+<div class="home-container">
+
+    <h3>🌾 Welcome to Smart Ration System</h3>
+
+    <p>
+        A digital platform that helps citizens track live ration stock,
+        reduce crowding, ensure transparency, and submit complaints easily.
+    </p>
+
+    <img src="{% static 'images/home1.jpeg' %}"
+         alt="Smart Ration Shop"
+         class="home-image">
+
+</div>
+
+{% endblock %}

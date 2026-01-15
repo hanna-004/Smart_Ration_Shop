@@ -1,0 +1,192 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+/* ===== PAGE BACKGROUND ===== */
+body {
+    background: radial-gradient(circle at top, #0a3d62, #020c1b);
+    color: white;
+}
+
+/* ===== MAIN CONTAINER ===== */
+.stock-container {
+    max-width: 540px;
+    margin: 70px auto;
+    padding: 40px;
+    background: linear-gradient(
+        135deg,
+        rgba(2,27,58,0.95),
+        rgba(4,44,92,0.95)
+    );
+    border-radius: 22px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.65);
+    font-family: "Segoe UI", Arial, sans-serif;
+    position: relative;
+    overflow: hidden;
+    animation: fadeIn 0.8s ease;
+}
+
+/* Decorative glow circles */
+.stock-container::before,
+.stock-container::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, #00c6ff, transparent);
+    opacity: 0.15;
+    animation: float 9s infinite ease-in-out;
+}
+
+.stock-container::before {
+    width: 200px;
+    height: 200px;
+    top: -60px;
+    left: -60px;
+}
+
+.stock-container::after {
+    width: 260px;
+    height: 260px;
+    bottom: -90px;
+    right: -90px;
+    animation-delay: 4s;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(22px); }
+}
+
+/* ===== HEADER ===== */
+.stock-container h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 28px;
+    letter-spacing: 1px;
+}
+
+/* ===== LABELS ===== */
+.stock-container label {
+    font-weight: 600;
+    font-size: 15px;
+    color: #e0f2ff;
+    display: block;
+    margin-top: 18px;
+}
+
+/* ===== INPUTS ===== */
+.stock-container input,
+.stock-container select {
+    width: 100%;
+    padding: 14px;
+    margin-top: 8px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.25);
+    font-size: 15px;
+    background: rgba(255,255,255,0.08);
+    color: white;
+    transition: 0.3s ease;
+}
+
+.stock-container select option {
+    color: black;
+}
+
+.stock-container input:focus,
+.stock-container select:focus {
+    outline: none;
+    border-color: #00c6ff;
+    box-shadow: 0 0 14px rgba(0,198,255,0.6);
+    background: rgba(255,255,255,0.12);
+}
+
+/* ===== BUTTON ===== */
+.stock-container button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 32px;
+    background: linear-gradient(135deg, #27ae60, #2ecc71);
+    color: white;
+    font-size: 17px;
+    font-weight: 600;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.35s ease;
+    letter-spacing: 0.4px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Button shine */
+.stock-container button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.4),
+        transparent
+    );
+    transition: 0.6s;
+}
+
+.stock-container button:hover::before {
+    left: 100%;
+}
+
+/* Button hover */
+.stock-container button:hover {
+    background: linear-gradient(135deg, #2ecc71, #6ee7b7);
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 18px 40px rgba(46,204,113,0.5);
+}
+
+/* ===== FADE IN ===== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+
+<div class="stock-container">
+    <h2>📦 Update Stock</h2>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <label>Rice (kg)</label>
+        <input type="number" name="rice" value="{{ stock.rice }}">
+
+        <label>Wheat (kg)</label>
+        <input type="number" name="wheat" value="{{ stock.wheat }}">
+
+        <label>Sugar (kg)</label>
+        <input type="number" name="sugar" value="{{ stock.sugar }}">
+
+        <label>Kerosene (L)</label>
+        <input type="number" name="kerosene" value="{{ stock.kerosene }}">
+
+        <label>Crowd Status</label>
+        <select name="crowd_status">
+            <option value="low" {% if stock.crowd_status == 'low' %}selected{% endif %}>Low</option>
+            <option value="medium" {% if stock.crowd_status == 'medium' %}selected{% endif %}>Medium</option>
+            <option value="high" {% if stock.crowd_status == 'high' %}selected{% endif %}>High</option>
+        </select>
+
+        <button type="submit">✅ Update Stock</button>
+    </form>
+</div>
+
+{% endblock %}

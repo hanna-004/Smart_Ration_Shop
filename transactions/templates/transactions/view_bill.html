@@ -1,0 +1,258 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+/* ===== PAGE BACKGROUND (SCREEN ONLY) ===== */
+body {
+    background: radial-gradient(circle at top, #0a3d62, #020c1b);
+    color: white;
+    overflow-x: hidden;
+}
+
+/* ===== FLOATING BILL GRAPHICS (SCREEN ONLY) ===== */
+.floating-icon {
+    position: fixed;
+    font-size: 26px;
+    opacity: 0.18;
+    animation: floatIcon linear infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes floatIcon {
+    0% {
+        transform: translateY(110vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% { opacity: 0.25; }
+    100% {
+        transform: translateY(-20vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* ===== BILL CONTAINER ===== */
+.bill-container {
+    max-width: 900px;
+    margin: 60px auto;
+    padding: 40px;
+    background: linear-gradient(
+        135deg,
+        rgba(2,27,58,0.95),
+        rgba(4,44,92,0.95)
+    );
+    border-radius: 24px;
+    box-shadow: 0 30px 70px rgba(0,0,0,0.7);
+    font-family: "Segoe UI", Arial, sans-serif;
+    position: relative;
+    z-index: 2;
+}
+
+/* ===== HEADER ===== */
+.bill-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.bill-header h2 {
+    margin-bottom: 10px;
+    font-size: 30px;
+    letter-spacing: 1px;
+}
+
+/* ===== BILL INFO ===== */
+.bill-info {
+    background: rgba(255,255,255,0.08);
+    padding: 18px;
+    border-radius: 14px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.15);
+}
+
+/* ===== ITEM TITLE ===== */
+h3 {
+    margin-top: 28px;
+    color: #9ae6ff;
+}
+
+/* ===== TABLE ===== */
+table {
+    width: 100%;
+    margin-top: 12px;
+    border-collapse: collapse;
+    background: rgba(255,255,255,0.06);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+}
+
+th {
+    background: linear-gradient(135deg, #0b4da2, #08306b);
+    color: white;
+    padding: 12px;
+    text-align: center;
+}
+
+td {
+    padding: 12px;
+    text-align: center;
+    color: #eaf4ff;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+
+tr:hover {
+    background: rgba(0,198,255,0.12);
+}
+
+/* ===== SUMMARY ===== */
+.summary {
+    background: rgba(255,255,255,0.08);
+    padding: 16px;
+    border-radius: 14px;
+    margin-top: 14px;
+    line-height: 1.7;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.15);
+}
+
+.status-completed {
+    color: #2ecc71;
+    font-weight: bold;
+}
+
+.status-pending {
+    color: #f1c40f;
+    font-weight: bold;
+}
+
+hr {
+    margin: 35px 0;
+    border: none;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #00c6ff, transparent);
+}
+
+/* ===== PRINT BUTTON ===== */
+.print-btn {
+    display: block;
+    margin: 35px auto 10px;
+    padding: 14px 30px;
+    background: linear-gradient(135deg, #00c6ff, #0072ff);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.print-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 35px rgba(0,198,255,0.55);
+}
+
+/* ===== FOOTER ===== */
+.bill-footer {
+    margin-top: 25px;
+    font-size: 13px;
+    text-align: center;
+    color: #cbd5e1;
+}
+
+/* ===== PRINT MODE ===== */
+@media print {
+    body {
+        background: white;
+        color: black;
+    }
+
+    .floating-icon {
+        display: none;
+    }
+
+    .bill-container {
+        background: white;
+        box-shadow: none;
+        border-radius: 0;
+        color: black;
+    }
+
+    table,
+    th,
+    td {
+        color: black;
+        background: white;
+    }
+
+    .print-btn {
+        display: none;
+    }
+}
+</style>
+
+<!-- ===== FLOATING GRAPHICS ===== -->
+<div class="floating-icon" style="left:8%; animation-duration:22s;">🧾</div>
+<div class="floating-icon" style="left:22%; animation-duration:26s;">📄</div>
+<div class="floating-icon" style="left:40%; animation-duration:24s;">🌾</div>
+<div class="floating-icon" style="left:60%; animation-duration:28s;">🏪</div>
+<div class="floating-icon" style="left:80%; animation-duration:23s;">📊</div>
+
+<div class="bill-container">
+
+    <div class="bill-header">
+        <h2>🏛 Smart Ration PDS – E-Bill</h2>
+    </div>
+
+    <div class="bill-info">
+        <strong>Bill Number:</strong> {{ bill.bill_number }} <br>
+        <strong>Date:</strong> {{ bill.created_at|date:"d M Y, h:i A" }} <br>
+        <strong>Shop:</strong> {{ bill.shop.name }} <br>
+        <strong>Citizen:</strong> {{ bill.citizen.username }}
+    </div>
+
+    {% for data in items_summary %}
+
+        <h3>📦 {{ data.item|title }}</h3>
+
+        <table>
+            <tr>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Quantity</th>
+            </tr>
+
+            {% for tx in data.transactions %}
+            <tr>
+                <td>{{ tx.issued_at|date:"d M Y" }}</td>
+                <td>{{ tx.issued_at|time:"h:i A" }}</td>
+                <td>{{ tx.quantity }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <div class="summary">
+            <strong>Total Entitlement:</strong> {{ data.entitlement }} <br>
+            <strong>Collected:</strong> {{ data.collected }} <br>
+            <strong>Remaining:</strong> {{ data.remaining }} <br>
+            <strong>Status:</strong>
+            {% if data.status == 'Completed' %}
+                <span class="status-completed">{{ data.status }}</span>
+            {% else %}
+                <span class="status-pending">{{ data.status }}</span>
+            {% endif %}
+        </div>
+
+        <hr>
+
+    {% endfor %}
+
+    <button class="print-btn" onclick="window.print()">🖨 Print Bill</button>
+
+    <div class="bill-footer">
+        This is a digitally generated bill. No signature required.
+    </div>
+
+</div>
+
+{% endblock %}
